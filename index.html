@@ -372,7 +372,7 @@ footer{margin-top:18px;font-size:15px;line-height:1.6;color:var(--ink);backgroun
 /* The guide: a pop-up window buddy that walks down the right edge as you scroll. */
 .guide{position:fixed;right:12px;top:90px;z-index:30;display:flex;align-items:flex-end;flex-direction:column-reverse;gap:8px;transition:top .25s ease-out}
 .guide[hidden]{display:none}
-.av{width:72px;height:141px;border:0;background:none;padding:0;cursor:pointer;flex:none;filter:drop-shadow(3px 3px 0 color-mix(in srgb,var(--grey) 45%,transparent))}
+.av{width:72px;height:141px;border:0;background:none;padding:0;cursor:pointer;flex:none;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(3px 3px 0 color-mix(in srgb,var(--grey) 45%,transparent))}
 .av:hover{transform:translateY(-3px)}
 .av img,.av svg{width:100%;height:100%;object-fit:contain;display:block;image-rendering:pixelated}.av img[hidden]{display:none}
 .bubble{width:210px;transition:opacity .25s,transform .25s;transform-origin:right bottom;box-shadow:0 4px 12px rgba(40,21,81,.18);border-width:2px!important}
