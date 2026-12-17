@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Made by AML</title>
-<meta name="claude:search" content="A design research portfolio for a University of Waterloo student, with a retro pixel-art identity: chunky pixel logo over a pastel pixel-tile header, a polka-dot background and framed panels. It covers an about section with CV download, a four-step research process, a long featured case study, a project carousel, a design timeline of skills gained over the year and a contact section. A small pixel avatar guide comments on each section. Also: UX research portfolio, co-op portfolio.">
+<meta name="claude:search" content="A design research portfolio for a University of Waterloo student, with a retro pixel-art identity: chunky pixel logo over a pastel pixel-tile header, a polka-dot background and framed panels. It covers an about section with CV download, a four-step research process, two detailed case studies, a project carousel, a design timeline of skills gained over the year and a contact section. A small pixel avatar guide comments on each section. Also: UX research portfolio, co-op portfolio.">
 <meta name="description" content="Anna is a design researcher. Selected work, process and case studies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,7 +132,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
           <h3 class="hello">Hi, I'm Anna, a design researcher studying Computational Math at the University of Waterloo.</h3>
           <p>I study how people actually do things, then turn what I learn into clear, evidence-based design decisions. I work across interviews, diary studies and usability testing, and my math background means I'm as comfortable with survey data as with an interview transcript.</p>
           <p>I'm looking for a Summer 2027 co-op in UX or design research.</p>
-          <div class="cta"><a class="btn" href="#featured">Read the case study</a><a class="btn alt" href="assets/cv.pdf">Download CV (PDF)</a></div>
+          <div class="cta"><a class="btn" href="#featured">Read my case studies</a><a class="btn alt" href="assets/cv.pdf">Download CV (PDF)</a></div>
         </div>
         <aside class="idcard" aria-label="About me">
           <div class="idpic"><img class="avimg" src="assets/avatar.png" alt="" hidden><svg class="avsvg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#E0A3BB"/><circle cx="32" cy="70" r="26" fill="#6A7B76"/><circle cx="32" cy="28" r="15" fill="#f6d9c4"/><path d="M16 26c0-11 8-16 16-16s16 5 16 16c-4-5-10-7-16-7s-12 2-16 7z" fill="#281551"/><circle cx="26" cy="29" r="2" fill="#281551"/><circle cx="38" cy="29" r="2" fill="#281551"/><path d="M27 35q5 4 10 0" stroke="#281551" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="22" cy="34" r="2.5" fill="#A06A9E"/><circle cx="42" cy="34" r="2.5" fill="#A06A9E"/></svg></div>
@@ -167,108 +167,271 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
   </section>
 
 <style>
-.case .win{box-shadow:none;border-width:2px}
+/* Case studies: overview cards */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ccard{display:flex;flex-direction:column;gap:8px;border:2px solid var(--line);background:var(--paper);padding:0 0 18px}
+.ccard .bar{font-size:15px}
+.ccard>*:not(.bar){margin-inline:18px}
+.ccard h3{font-size:24px;margin-top:6px}
+.ccard .btn{align-self:flex-start;margin-top:auto}
+.ccard .todo{margin-bottom:6px}
+/* Placeholders: dashed boxes that say what to add */
+.todo{border:2px dashed var(--line);background:light-dark(#fff7fa,#2f3d37);color:var(--mute);padding:10px 14px;margin:0 0 12px;font-size:16px}
+.todo b{color:var(--ink)}
+.todo-i{color:var(--mute)}
+.hint{font-size:15px;color:var(--mute);margin:10px 0 0}
+.tagline-case{display:inline-block;margin:0 0 12px;padding:2px 10px;font:700 15px var(--display);background:var(--pink);color:var(--amethyst);border:2px solid var(--line)}
+/* Case study layout */
+.case .win{border-width:2px}
 .casehead{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
-.casehead h3{font-size:clamp(32px,5vw,50px);font-weight:700}
-.lede{font-size:19px;margin:14px 0 0}
-.sample{font-size:15px;color:var(--mute);margin:0 0 12px}
+.casehead h3{font-size:clamp(32px,5vw,48px);font-weight:700;margin-bottom:14px}
 .facts{margin:0;border:2px solid var(--line);background:var(--mint);color:var(--ink);font-size:16px}
-.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);border-top:1px dotted var(--grey)}
+.facts div{display:grid;grid-template-columns:96px minmax(0,1fr);border-top:1px dotted var(--grey)}
 .facts div:first-child{border-top:0}
 .facts dt{font-weight:700;padding:6px 8px;background:var(--blush)}
 .facts dd{margin:0;padding:6px 8px}
-.chart{margin:26px 0 6px;border:2px solid var(--line);background:var(--blush);padding:16px}
-.chart h4{font:700 22px var(--display);margin:0 0 6px}
-.chart>p{margin:0 0 16px;font-size:16px;color:var(--mute)}
-.journey{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:240px}
-.stage{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;gap:6px}
-.stage b{display:block;background:repeating-linear-gradient(0deg,var(--teal) 0 6px,var(--grey) 6px 8px);border:2px solid var(--line)}
-.stage.low b{background:repeating-linear-gradient(0deg,var(--pink) 0 6px,#c98aa3 6px 8px)}
-.stage small{font-size:14px;line-height:1.25;font-weight:700;min-height:2.5em}
-.stage em{font:400 14px/1.2 var(--display);font-style:normal;color:var(--mute)}
+.slot{margin:22px 0 6px}
+.slot .ph{aspect-ratio:16/7;display:grid;place-content:center;text-align:center;gap:4px;padding:16px;border:2px dashed var(--line);background:var(--mint);color:var(--ink);font-size:16px}
+.slot img{display:block;width:100%;height:auto;border:2px solid var(--line)}
+.slot figcaption{font-size:15px;color:var(--mute);margin-top:6px}
 .chapter{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;padding:22px 0;border-top:2px dashed var(--pink)}
 .chapter h4{font:700 24px/1.2 var(--display);margin:0;color:var(--head)}
 .chapter p{margin:0 0 12px}
+.did h5{font-size:19px;margin:18px 0 8px}.did h5:first-child{margin-top:0}
+.did .slot{margin-top:8px}
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:ph}
+.phases li{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px;background:var(--blush);border:2px solid var(--line);margin-left:-2px;max-width:none}
+.phases li:first-child{margin-left:0}
+.phases li:nth-child(even){background:var(--mint)}
+.phases .pn{font-size:14px;color:var(--mute)}
+.phases b{font-size:18px}
+.phases .todo-i,.phases .pm{font-size:15px}
+.phases .pm{color:var(--mute)}
 .insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
 .insight{border:2px solid var(--line);background:var(--mint);color:var(--ink);padding:12px}
-.insight .big{font:700 32px/1.1 var(--display)}
-.insight h5{font-size:17px;margin:10px 0 6px}.insight p{font-size:15px;margin:0}
+.insight h5{font-size:17px;margin:0 0 6px}.insight p{font-size:15px;margin:0}
 .quote{margin:0;padding:18px 22px;background:var(--pink);color:var(--amethyst);border:2px solid var(--line);font:700 clamp(20px,2.4vw,25px)/1.4 var(--display);max-width:30em}
+.quote-todo{font-size:18px}
 .quote cite{display:block;font:400 16px var(--body);font-style:normal;margin-top:12px}
 .outcome{padding:0;margin:4px 0 0;list-style:none;display:grid;gap:8px}
 .outcome li{border-left:6px solid var(--teal);background:var(--mint);padding:8px 12px}
-@media(max-width:760px){.casehead,.chapter{grid-template-columns:minmax(0,1fr)}.chapter{gap:8px}.insights{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.journey{grid-template-columns:minmax(0,1fr);height:auto;gap:8px}.stage{flex-direction:row;align-items:center;justify-content:flex-start;height:auto;gap:8px;text-align:left}.stage b{height:26px!important;width:calc((100% - 8em) * var(--p) * .55);order:2;flex:none}.stage small{order:1;width:6.6em;flex:none;min-height:0}.stage em{order:3;flex:1;font-size:14px}}
+.backlink{margin:18px 0 0;font-size:16px}
+@media(max-width:900px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.phases li{margin:0 0 -2px -2px}}
+@media(max-width:760px){.cases,.casehead,.chapter{grid-template-columns:minmax(0,1fr)}.chapter{gap:8px}.insights{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.phases{grid-template-columns:minmax(0,1fr)}}
 </style>
-  <section class="panel case" id="featured" data-say="This is my featured case study. It reads top to bottom, from the question to what changed.">
-    <div class="ptitle"><h2>Case study</h2></div>
+  <section class="panel" id="featured" data-say="Here are my two main case studies: my very first project and my biggest one. Pick one to read the full process.">
+    <div class="ptitle"><h2>Case studies</h2></div>
     <div class="pbody">
-      <p class="sample">Sample case study. Swap in your own project.</p>
+      <p>Two projects that show how I work, from my very first research project to my biggest one so far.</p>
+      <div class="cases">
+        <article class="ccard win"><div class="bar"><span>Case study 1 · My first project</span><i><b></b></i></div>
+          <h3>Project title</h3>
+          <p class="todo"><b>To add:</b> a two-sentence summary: the problem, and what you found or changed.</p>
+          <a class="btn" href="#case-1">Read case study 1</a></article>
+        <article class="ccard win"><div class="bar"><span>Case study 2 · My biggest project</span><i><b></b></i></div>
+          <h3>Project title</h3>
+          <p class="todo"><b>To add:</b> a two-sentence summary: the problem, and what you found or changed.</p>
+          <a class="btn" href="#case-2">Read case study 2</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CASE STUDY 1: MY FIRST PROJECT =================
+       Replace every "To add" block with your own writing.
+       Images: put files in assets/ and swap each <div class="ph">...</div> for
+       <img src="assets/your-file.jpg" alt="Describe what the image shows">. -->
+  <section class="panel case" id="case-1" data-say="This was my very first research project. Look for how I approached it, and what I learned along the way.">
+    <div class="ptitle"><h2>Case study 1</h2></div>
+    <div class="pbody">
+      <p class="tagline-case">My first project</p>
       <div class="casehead">
         <div>
-          <h3>The last bus home</h3>
-          <p class="lede">How night-shift workers plan the trip home, and what a city transit team changed after listening to them.</p>
+          <h3>Project title</h3>
+          <p class="todo"><b>To add:</b> one or two sentences on what this project was and why it was your starting point.</p>
         </div>
         <dl class="facts">
-          <div><dt>Role</dt><dd>Lead researcher</dd></div>
-          <div><dt>Timeline</dt><dd>12 weeks</dd></div>
-          <div><dt>Team</dt><dd>2 designers, 1 PM, 1 engineer</dd></div>
-          <div><dt>Methods</dt><dd>Diary study, interviews, co-design</dd></div>
-          <div><dt>Outcome</dt><dd>3 product changes shipped</dd></div>
+          <div><dt>Role</dt><dd class="todo-i">To add: e.g. Solo researcher</dd></div>
+          <div><dt>Timeline</dt><dd class="todo-i">To add: e.g. 8 weeks, Fall 2026</dd></div>
+          <div><dt>Team</dt><dd class="todo-i">To add: who you worked with</dd></div>
+          <div><dt>Methods</dt><dd class="todo-i">To add: e.g. Interviews, survey</dd></div>
+          <div><dt>Tools</dt><dd class="todo-i">To add: e.g. Figma, Miro</dd></div>
+          <div><dt>Outcome</dt><dd class="todo-i">To add: the headline result</dd></div>
         </dl>
       </div>
+      <figure class="slot"><div class="ph"><b>Image:</b> a cover image that sums up the project, like the final design or your research wall<br><code>assets/case1-cover.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
 
-      <div class="chart">
-        <h4>The trip home, mapped</h4>
-        <p>How confident participants felt at each stage. Pink stages are where confidence dropped.</p>
-        <div class="journey" id="journey" role="img" aria-label="Confidence at each stage of the trip: highest when leaving work and arriving home, lowest while waiting and after a missed transfer"></div>
-      </div>
-
-      <div class="chapter" data-say="I always write the research question down first, so the team can tell later if we drifted.">
-        <h4>The question</h4>
+      <div class="chapter">
+        <h4>The problem</h4>
         <div>
-          <p>Ridership after 11pm had dropped for two years, and the team assumed the cause was frequency. Before spending on more buses, they wanted to know what late-night riders actually struggled with.</p>
-          <p>I reframed the brief from "why aren't people riding?" to "what makes a late trip home feel risky?", which opened the work up to safety, information and trust rather than timetables alone.</p>
+          <p class="todo"><b>To add:</b> the context. Who was this for, what was going wrong, and why did it matter?</p>
+          <p class="todo"><b>To add:</b> your research question, written as one clear sentence.</p>
         </div>
       </div>
-      <div class="chapter" data-say="The diary study was my favourite part: participants sent voice notes from bus stops at 2am.">
+
+      <div class="chapter">
+        <h4>Process at a glance</h4>
+        <div>
+          <ol class="phases"><li><span class="pn">Phase 1</span><b>Listen</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Interviews, diary studies, field visits</span></li><li><span class="pn">Phase 2</span><b>Make sense</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Affinity mapping, journey maps</span></li><li><span class="pn">Phase 3</span><b>Make things</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Sketches, prototypes, co-design</span></li><li><span class="pn">Phase 4</span><b>Check</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Usability tests, surveys</span></li></ol>
+          <p class="hint">Rename, add or remove phases to match what you actually did.</p>
+        </div>
+      </div>
+
+      <div class="chapter">
         <h4>What I did</h4>
-        <div>
-          <p>I ran a two-week diary study with 14 night-shift workers (nurses, cleaners, warehouse and hospitality staff), who logged every trip home with a photo and a voice note. I followed up with 22 interviews and two ride-alongs.</p>
-          <p>The team and I clustered more than 600 notes into themes, then built a journey map we could all point at. In two co-design sessions, participants sketched their ideal "trip home" screen with us.</p>
-          <div class="chips"><span>Diary study</span><span>Interviews</span><span>Ride-alongs</span><span>Affinity mapping</span><span>Co-design</span></div>
+        <div class="did">
+          <h5>1. Listen</h5>
+          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
+          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the listen phase<br><code>assets/case1-listen.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
+          <h5>2. Make sense</h5>
+          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
+          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the make sense phase<br><code>assets/case1-make-sense.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
+          <h5>3. Make things</h5>
+          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
+          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the make things phase<br><code>assets/case1-make-things.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
+          <h5>4. Check</h5>
+          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
+          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the check phase<br><code>assets/case1-check.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
         </div>
       </div>
-      <div class="chapter" data-say="These three findings are what changed the team's direction.">
-        <h4>What we found</h4>
+
+      <div class="chapter">
+        <h4>What I found</h4>
         <div>
-          <p>Frequency mattered less than certainty. People could put up with a long wait if they knew exactly how long it would be.</p>
+          <p class="todo"><b>To add:</b> one sentence that sums up the most important insight.</p>
           <div class="insights">
-            <div class="insight"><div class="big">11 of 14</div><h5>Didn't trust live arrival times</h5><p>Most had waited for a bus that showed as "due" and never came.</p></div>
-            <div class="insight"><div class="big">3 apps</div><h5>Checked before leaving work</h5><p>Riders stitched together their own plan from several sources.</p></div>
-            <div class="insight"><div class="big">The wait</div><h5>Was the worst moment</h5><p>Stress peaked at a quiet stop, not on the ride itself.</p></div>
+            <div class="insight"><h5>Finding 1</h5><p class="todo-i">To add: the insight, plus the evidence (e.g. "9 of 12 participants...")</p></div>
+            <div class="insight"><h5>Finding 2</h5><p class="todo-i">To add: the insight and its evidence</p></div>
+            <div class="insight"><h5>Finding 3</h5><p class="todo-i">To add: the insight and its evidence</p></div>
           </div>
         </div>
       </div>
+
       <div class="chapter">
         <h4>In their words</h4>
-        <div><blockquote class="quote">"I don't mind waiting. I mind not knowing if I'm waiting for nothing."<cite>Participant 7, hospital cleaner</cite></blockquote></div>
+        <div><blockquote class="quote quote-todo">To add: a short participant quote that captures the problem.<cite>Participant number and a short description, e.g. Participant 4, first-year student</cite></blockquote></div>
       </div>
-      <div class="chapter" data-say="Research only counts if something changes. Here's what did.">
+
+      <div class="chapter">
         <h4>What changed</h4>
         <div>
-          <p>Instead of adding buses, the team focused on making waits predictable and less lonely.</p>
+          <p class="todo"><b>To add:</b> what the team did because of your research.</p>
           <ul class="outcome">
-            <li><b>Honest arrivals.</b> Live times now say when a bus is only "scheduled" rather than tracked.</li>
-            <li><b>"I'm on it" sharing.</b> A one-tap message tells a friend which bus you boarded.</li>
-            <li><b>Better-lit stops first.</b> The trip planner can favour busier, lit stops after dark.</li>
+            <li class="todo-i">To add: change or result 1</li>
+            <li class="todo-i">To add: change or result 2</li>
+            <li class="todo-i">To add: change or result 3 (numbers help, e.g. task time down 30%)</li>
           </ul>
         </div>
       </div>
-      <div class="chapter" data-say="Reflecting on what I'd change is how I keep improving.">
-        <h4>What I'd do differently</h4>
-        <div><p>I'd bring the drivers in earlier. They came up in almost every interview as the most trusted source of information, and we only spoke to them in the final week.</p></div>
+
+      <div class="chapter">
+        <h4>What I learned</h4>
+        <div><p class="todo"><b>To add:</b> what this project taught you about research, and the skills you built that you still use.</p></div>
       </div>
+      <div class="chapter">
+        <h4>What I'd do now</h4>
+        <div><p class="todo"><b>To add:</b> what you would do differently now, with the experience you have today.</p></div>
+      </div>
+      <p class="backlink"><a href="#featured">Back to case studies</a></p>
+    </div>
+  </section>
+
+  <!-- ================= CASE STUDY 2: MY BIGGEST PROJECT =================
+       Replace every "To add" block with your own writing.
+       Images: put files in assets/ and swap each <div class="ph">...</div> for
+       <img src="assets/your-file.jpg" alt="Describe what the image shows">. -->
+  <section class="panel case" id="case-2" data-say="This is my biggest project so far. The process strip shows how the work was paced from start to finish.">
+    <div class="ptitle"><h2>Case study 2</h2></div>
+    <div class="pbody">
+      <p class="tagline-case">My biggest project</p>
+      <div class="casehead">
+        <div>
+          <h3>Project title</h3>
+          <p class="todo"><b>To add:</b> one or two sentences on the project, its scale and why it mattered.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd class="todo-i">To add: e.g. Solo researcher</dd></div>
+          <div><dt>Timeline</dt><dd class="todo-i">To add: e.g. 8 weeks, Fall 2026</dd></div>
+          <div><dt>Team</dt><dd class="todo-i">To add: who you worked with</dd></div>
+          <div><dt>Methods</dt><dd class="todo-i">To add: e.g. Interviews, survey</dd></div>
+          <div><dt>Tools</dt><dd class="todo-i">To add: e.g. Figma, Miro</dd></div>
+          <div><dt>Outcome</dt><dd class="todo-i">To add: the headline result</dd></div>
+        </dl>
+      </div>
+      <figure class="slot"><div class="ph"><b>Image:</b> a cover image that sums up the project, like the final design or your research wall<br><code>assets/case2-cover.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
+
+      <div class="chapter">
+        <h4>The problem</h4>
+        <div>
+          <p class="todo"><b>To add:</b> the context. Who was this for, what was going wrong, and why did it matter?</p>
+          <p class="todo"><b>To add:</b> your research question, written as one clear sentence.</p>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <h4>Process at a glance</h4>
+        <div>
+          <ol class="phases"><li><span class="pn">Phase 1</span><b>Listen</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Interviews, diary studies, field visits</span></li><li><span class="pn">Phase 2</span><b>Make sense</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Affinity mapping, journey maps</span></li><li><span class="pn">Phase 3</span><b>Make things</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Sketches, prototypes, co-design</span></li><li><span class="pn">Phase 4</span><b>Check</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Usability tests, surveys</span></li></ol>
+          <p class="hint">Rename, add or remove phases to match what you actually did.</p>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <h4>What I did</h4>
+        <div class="did">
+          <h5>1. Listen</h5>
+          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
+          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the listen phase<br><code>assets/case2-listen.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
+          <h5>2. Make sense</h5>
+          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
+          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the make sense phase<br><code>assets/case2-make-sense.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
+          <h5>3. Make things</h5>
+          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
+          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the make things phase<br><code>assets/case2-make-things.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
+          <h5>4. Check</h5>
+          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
+          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the check phase<br><code>assets/case2-check.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <h4>What I found</h4>
+        <div>
+          <p class="todo"><b>To add:</b> one sentence that sums up the most important insight.</p>
+          <div class="insights">
+            <div class="insight"><h5>Finding 1</h5><p class="todo-i">To add: the insight, plus the evidence (e.g. "9 of 12 participants...")</p></div>
+            <div class="insight"><h5>Finding 2</h5><p class="todo-i">To add: the insight and its evidence</p></div>
+            <div class="insight"><h5>Finding 3</h5><p class="todo-i">To add: the insight and its evidence</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <h4>In their words</h4>
+        <div><blockquote class="quote quote-todo">To add: a short participant quote that captures the problem.<cite>Participant number and a short description, e.g. Participant 4, first-year student</cite></blockquote></div>
+      </div>
+
+      <div class="chapter">
+        <h4>What changed</h4>
+        <div>
+          <p class="todo"><b>To add:</b> what the team did because of your research.</p>
+          <ul class="outcome">
+            <li class="todo-i">To add: change or result 1</li>
+            <li class="todo-i">To add: change or result 2</li>
+            <li class="todo-i">To add: change or result 3 (numbers help, e.g. task time down 30%)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <h4>Challenges and how I handled them</h4>
+        <div><p class="todo"><b>To add:</b> the hardest parts of the project (scope, recruiting, stakeholders, deadlines) and how you handled them.</p></div>
+      </div>
+      <div class="chapter">
+        <h4>What I'd do differently</h4>
+        <div><p class="todo"><b>To add:</b> what you would change next time, and what you'd keep doing.</p></div>
+      </div>
+      <p class="backlink"><a href="#featured">Back to case studies</a></p>
     </div>
   </section>
 
@@ -391,7 +554,7 @@ footer{margin-top:18px;font-size:15px;line-height:1.6;color:var(--ink);backgroun
    Edit the lists below to change what shows on the page.
    Longer writing (welcome text, the featured case study) lives in the HTML above. */
 const SITE={
-  nav:[["About","#welcome"],["Process","#process"],["Case study","#featured"],["Projects","#archive"],["Timeline","#timeline"],["Contact","#contact"],["CV (PDF)","assets/cv.pdf"],["LinkedIn","https://www.linkedin.com/"]],
+  nav:[["About","#welcome"],["Process","#process"],["Case studies","#featured"],["Projects","#archive"],["Timeline","#timeline"],["Contact","#contact"],["CV (PDF)","assets/cv.pdf"],["LinkedIn","https://www.linkedin.com/"]],
   stats:[["name","Anna"],["studies","Computational Math"],["based in","Waterloo, ON · open to relocation"],["looking for","Summer 2027 co-op"],["likes","talking, pixel art, malatang"]],
   // Design timeline, newest first: date, milestone, what changed, skill
   timeline:[["Dec 2026","Led a diary study from start to finish","Planned, recruited, synthesized and presented a 12-week study on my own.","Research leadership"],
@@ -411,7 +574,6 @@ const SITE={
          ["Step 2","Make sense","Cluster what I heard until the patterns are hard to argue with.",["Affinity mapping","Journey maps","Coding"]],
          ["Step 3","Make things","Turn insights into something a team can react to quickly.",["Co-design","Paper prototypes","Concepts"]],
          ["Step 4","Check","Put it back in front of people and see what changed.",["Usability tests","Surveys","Metrics"]]],
-  journey:[["Leaving work",80,"ok let's go"],["Walk to stop",55,"dark street"],["Waiting",20,"is it coming?"],["On the bus",65,"finally"],["Missed transfer",15,"ugh"],["Home",90,"made it"]],
   // title, description, methods, year, thumbnail colour, handwritten quote
   projects:[["Library of things","Service design study for a neighbourhood tool library.","Interviews, service blueprint","2025","#e3ece0","borrow a drill, meet a neighbour"],
             ["Checkout in 3 taps","Usability testing that cut a grocery app's checkout steps.","Usability testing, A/B test","2025","#E0A3BB","where did my cart go?"],
@@ -435,7 +597,6 @@ const SITE={
   $('log').innerHTML=SITE.timeline.map(([d,t,x,k])=>`<li><time>${esc(d)}</time><h3>${esc(t)}</h3><p>${esc(x)}</p><div class="chips"><span>${esc(k)}</span></div></li>`).join('');
   $('curious').textContent=SITE.curious;$('learning').innerHTML=SITE.learning.map(([t,d,c])=>`<li><strong>${esc(t)}</strong>${d?`<span class="sub">${esc(d)}</span>`:''}${c?`<span class="cert"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 1.5A5.5 5.5 0 0 1 7 12.5Z" fill="currentColor"/></svg><span>Certificate in progress: ${esc(c)}</span></span>`:''}</li>`).join('');
   $('steps').innerHTML=SITE.steps.map(([f,h,p,c])=>`<li class="win"><div class="bar"><span>${esc(f)}</span><i><b></b></i></div><div class="in"><h3>${esc(h)}</h3><p>${esc(p)}</p><div class="chips">${c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></li>`).join('');
-  $('journey').innerHTML=SITE.journey.map(([s,v,n])=>`<div class="stage${v<40?' low':''}"><em>${esc(n)}</em><b style="height:${+v}%;--p:${(+v)/100}"></b><small>${esc(s)}</small></div>`).join('');
   const rail=$('rail');
   rail.innerHTML=SITE.projects.map(([t,d,m,y,c,q])=>`<article class="proj win"><div class="bar"><span>${esc(y)}</span><i><b></b></i></div><div class="thumb" style="background:${esc(c)}">"${esc(q)}"</div><div class="in"><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="meta">${esc(m)}</div></div></article>`).join('');
   $('links').innerHTML=SITE.links.map(([t,s,h])=>`<a href="${esc(h)}">${esc(t)} <span>${esc(s)}</span></a>`).join('');

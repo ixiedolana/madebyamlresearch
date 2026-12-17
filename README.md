@@ -27,3 +27,13 @@ Keep these in mind when you edit, so the site stays readable (based on WCAG AA):
 - **No text directly on patterns:** text over the header bands or the striped title bars always sits in a solid box.
 - **Spacing:** line height 1.6, lines capped at about 66 characters, everything left-aligned, no italics.
 - **Links:** say where they go ("Download CV", not "click here").
+
+## Filling in the case studies
+
+The page has two case studies: **Case study 1 (my first project)** and **Case study 2 (my biggest project)**. Search `index.html` for `CASE STUDY 1` or `CASE STUDY 2`.
+
+- Every dashed box that starts with **"To add:"** is a placeholder. Replace the whole `<p class="todo">…</p>` with your own `<p>…</p>`.
+- Fact table values marked `class="todo-i"`: replace the text and remove the `class`.
+- **Images:** save files in `assets/` (the suggested names are shown in each box, like `assets/case1-cover.jpg`). Then replace `<div class="ph">…</div>` with `<img src="assets/case1-cover.jpg" alt="What the image shows">` and write a real caption in the `<figcaption>`.
+- **Process at a glance:** each `<li>` is one phase. Rename, add or remove phases to match what you did.
+- Update the two summary cards at the top of the Case studies section too.
