@@ -314,6 +314,13 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .status{display:grid;gap:14px}
 .status div{border:2px dotted var(--teal);padding:10px 12px}
 .status b{display:block;font:700 16px var(--display);color:var(--head)}
+.learn{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.learn li{padding-left:16px;position:relative;max-width:none}
+.learn li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;background:var(--teal)}
+.learn strong{font-weight:700}
+.learn .sub{display:block;font-size:15px;color:var(--mute)}
+.cert{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 10px;font-size:14px;line-height:1.35;color:var(--ink);background:var(--blush);border:2px dashed var(--line)}
+.cert svg{flex:none;width:14px;height:14px}
 .cotd{display:flex;align-items:center;gap:12px}
 .swatch{width:54px;height:54px;border:2px solid var(--line);flex:none;cursor:pointer;padding:0}
 @media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr);gap:0}.duo>.panel:last-child{position:static}}
@@ -327,7 +334,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
       <div class="ptitle"><h2 id="now-h">Right now</h2></div>
       <div class="pbody status">
         <div><b>Current curiosity</b><span id="curious"></span></div>
-        <div><b>Currently learning</b><span id="learning"></span></div>
+        <div><b>Currently learning</b><ul class="learn" id="learning"></ul></div>
         <div class="cotd"><button class="swatch" id="swatch" type="button" aria-label="Copy colour of the day"></button><span><b>Colour of the day</b><span id="cname"></span> <code id="chex"></code><br><small id="copied" aria-live="polite">Click the swatch to copy</small></span></div>
       </div>
     </section>
@@ -395,7 +402,11 @@ const SITE={
             ["Feb 2026","Wrote my first interview guide","Learned to ask open, non-leading questions.","Interviewing"],
             ["Jan 2026","Started learning design research","Read the basics and practised on small projects.","Foundations"]],
   curious:"how people decide whether to trust AI suggestions in everyday apps",   // a UX topic you're interested in
-  learning:"survey design and a little bit of SQL",
+  // Currently learning: topic, details (optional), certificate in progress (optional)
+  learning:[["Survey design"],
+            ["Web development","JavaScript, HTML & CSS","freeCodeCamp JavaScript certificate"],
+            ["Machine learning"],
+            ["AI fluency","Anthropic Academy","AI Fluency: Framework & Foundations"]],
   steps:[["Step 1","Listen","Get close to people's real routines before forming opinions.",["Interviews","Diary studies","Field visits"]],
          ["Step 2","Make sense","Cluster what I heard until the patterns are hard to argue with.",["Affinity mapping","Journey maps","Coding"]],
          ["Step 3","Make things","Turn insights into something a team can react to quickly.",["Co-design","Paper prototypes","Concepts"]],
@@ -422,7 +433,7 @@ const SITE={
   $('nav').innerHTML=SITE.nav.map(([t,h])=>`<a href="${esc(h)}">${esc(t)}</a>`).join('');
   $('stats').innerHTML=SITE.stats.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
   $('log').innerHTML=SITE.timeline.map(([d,t,x,k])=>`<li><time>${esc(d)}</time><h3>${esc(t)}</h3><p>${esc(x)}</p><div class="chips"><span>${esc(k)}</span></div></li>`).join('');
-  $('curious').textContent=SITE.curious;$('learning').textContent=SITE.learning;
+  $('curious').textContent=SITE.curious;$('learning').innerHTML=SITE.learning.map(([t,d,c])=>`<li><strong>${esc(t)}</strong>${d?`<span class="sub">${esc(d)}</span>`:''}${c?`<span class="cert"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 1.5A5.5 5.5 0 0 1 7 12.5Z" fill="currentColor"/></svg><span>Certificate in progress: ${esc(c)}</span></span>`:''}</li>`).join('');
   $('steps').innerHTML=SITE.steps.map(([f,h,p,c])=>`<li class="win"><div class="bar"><span>${esc(f)}</span><i><b></b></i></div><div class="in"><h3>${esc(h)}</h3><p>${esc(p)}</p><div class="chips">${c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></li>`).join('');
   $('journey').innerHTML=SITE.journey.map(([s,v,n])=>`<div class="stage${v<40?' low':''}"><em>${esc(n)}</em><b style="height:${+v}%;--p:${(+v)/100}"></b><small>${esc(s)}</small></div>`).join('');
   const rail=$('rail');
