@@ -318,7 +318,9 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
   </section>
 
 <style>
-.duo{display:block}
+.duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+.duo>.panel{margin-top:18px}
+.duo>.panel:last-child{position:sticky;top:16px}
 .tl{list-style:none;margin:0;padding:0 0 0 28px;position:relative}
 .tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;border-left:3px solid var(--teal)}
 .tl li{position:relative;padding-bottom:20px;max-width:none}
@@ -330,13 +332,12 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .tl p{margin:0 0 8px;font-size:16px}
 .tl .chips span{font-size:14px}
 .tl-intro{margin:0 0 18px;color:var(--mute);font-size:16px}
-.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.status{display:grid;gap:14px}
 .status div{border:2px dotted var(--teal);padding:10px 12px}
 .status b{display:block;font:700 16px var(--display);color:var(--head)}
 .cotd{display:flex;align-items:center;gap:12px}
 .swatch{width:54px;height:54px;border:2px solid var(--line);flex:none;cursor:pointer;padding:0}
-@media(min-width:700px){.tl li{display:grid;grid-template-columns:100px minmax(0,1fr);column-gap:18px}.tl time{grid-row:1/4;padding-top:1px}}
-@media(max-width:860px){.status{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr);gap:0}.duo>.panel:last-child{position:static}}
 </style>
   <div class="duo">
     <section class="panel" id="timeline" data-say="this is my design timeline. start at the bottom to see how my skills grew over the year.">
