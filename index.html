@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Made by AML</title>
-<meta name="claude:search" content="A design researcher's portfolio built like an early-2000s personal homepage: a centred box on a polka-dot background, an arched header of soft pastel pixel tiles with a live clock, a grid of tab buttons, framed panels with lace edges, 88x31 badges, an updates log and a sideways-scrolling archive of projects. A small avatar guide in a pop-up window follows you down the page. Muted sage, misty blue, amethyst, lavender and pink. Also: retro web, Geocities or Neocities style portfolio.">
+<meta name="claude:search" content="A design researcher's portfolio built like an early-2000s personal homepage: a centred box on a polka-dot background, an arched header of soft pastel pixel tiles with a live clock, a grid of tab buttons, framed panels with lace edges, a design timeline and a sideways-scrolling archive of projects. A small avatar guide in a pop-up window follows you down the page. Muted sage, misty blue, amethyst, lavender and pink. Also: retro web, Geocities or Neocities style portfolio.">
 <meta name="description" content="Anna is a design researcher. Selected work, process and case studies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,8 +141,6 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .idcard table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
 .idcard td{border-top:1px dotted var(--grey);padding:4px 2px;vertical-align:top}
 .idcard td:first-child{font-weight:700;width:42%}
-.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:20px;padding-top:16px;border-top:2px dashed var(--pink)}
-.b88{min-width:120px;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 14px/1.15 var(--display);border:2px solid var(--line);padding:4px 8px;color:var(--amethyst)}
 @media(max-width:700px){.welcome{grid-template-columns:minmax(0,1fr)}.idcard{max-width:260px;margin:0 auto}}
 </style>
     <div class="pbody">
@@ -320,28 +318,35 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
   </section>
 
 <style>
-.duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px}
-.duo .panel{margin-top:18px}
-.updates{max-height:250px;overflow-y:auto;padding-right:8px;scrollbar-color:var(--teal) var(--blush)}
-.updates dt{font:700 16px var(--display);color:var(--head);margin-top:12px}
-.updates dt:first-child{margin-top:0}
-.updates dd{margin:2px 0 0}
-.status{display:grid;gap:12px}
+.duo{display:block}
+.tl{list-style:none;margin:0;padding:0 0 0 28px;position:relative}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;border-left:3px solid var(--teal)}
+.tl li{position:relative;padding-bottom:20px;max-width:none}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-26px;top:5px;width:14px;height:14px;background:var(--pink);border:3px solid var(--line)}
+.tl li:first-child::before{background:var(--teal)}
+.tl time{display:block;font:700 15px var(--display);color:var(--head)}
+.tl h3{font-size:18px;margin:2px 0 4px}
+.tl p{margin:0 0 8px;font-size:16px}
+.tl .chips span{font-size:14px}
+.tl-intro{margin:0 0 18px;color:var(--mute);font-size:16px}
+.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .status div{border:2px dotted var(--teal);padding:10px 12px}
 .status b{display:block;font:700 16px var(--display);color:var(--head)}
 .cotd{display:flex;align-items:center;gap:12px}
 .swatch{width:54px;height:54px;border:2px solid var(--line);flex:none;cursor:pointer;padding:0}
-@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.duo .panel+.panel{margin-top:0}}
+@media(min-width:700px){.tl li{display:grid;grid-template-columns:100px minmax(0,1fr);column-gap:18px}.tl time{grid-row:1/4;padding-top:1px}}
+@media(max-width:860px){.status{grid-template-columns:minmax(0,1fr)}}
 </style>
   <div class="duo">
-    <section class="panel" id="updates" data-say="almost done! check the updates box to see what's new. you can scroll inside it.">
-      <div class="ptitle"><h2>Updates</h2></div>
-      <div class="pbody"><dl class="updates" id="log"></dl></div>
+    <section class="panel" id="timeline" data-say="this is my design timeline. start at the bottom to see how my skills grew over the year.">
+      <div class="ptitle"><h2>Design timeline</h2></div>
+      <div class="pbody"><p class="tl-intro">How my design skills grew this year, newest first. Sample entries, replace with yours.</p><ol class="tl" id="log" reversed></ol></div>
     </section>
-    <section class="panel" aria-label="Status">
-      <div class="ptitle"><h2>Right now</h2></div>
+    <section class="panel" aria-labelledby="now-h">
+      <div class="ptitle"><h2 id="now-h">Right now</h2></div>
       <div class="pbody status">
-        <div><b>currently reading</b><span id="reading"></span></div>
+        <div><b>current curiosity</b><span id="curious"></span></div>
         <div><b>currently learning</b><span id="learning"></span></div>
         <div class="cotd"><button class="swatch" id="swatch" type="button" aria-label="Copy colour of the day"></button><span><b>colour of the day</b><span id="cname"></span> <code id="chex"></code><br><small id="copied" aria-live="polite">click the swatch to copy</small></span></div>
       </div>
@@ -375,14 +380,6 @@ footer{margin-top:18px;font-size:15px;line-height:1.6;color:var(--ink);backgroun
     </div>
   </section>
 
-
-<style>
-.banners{margin-top:18px;background:var(--paper);border:3px solid var(--line);padding:16px}
-.banners .badges{margin:0;padding:0;border:0}
-</style>
-  <section class="banners" aria-label="Badges">
-    <div class="badges" id="badges"></div>
-  </section>
 
   <section class="panel deco" aria-labelledby="deco-h">
     <div class="ptitle"><h2 id="deco-h">Decorate</h2></div>
@@ -423,11 +420,17 @@ footer{margin-top:18px;font-size:15px;line-height:1.6;color:var(--ink);backgroun
 const SITE={
   splash:true,                       // show the "Enter" window on first visit (true or false)
   sparkle:true,                      // sparkle cursor trail on by default
-  nav:[["Home","#welcome"],["Process","#process"],["Featured","#featured"],["More work","#archive"],["Updates","#updates"],["Contact","#contact"],["CV (PDF)","assets/cv.pdf"],["LinkedIn","https://www.linkedin.com/"]],
+  nav:[["Home","#welcome"],["Process","#process"],["Featured","#featured"],["More work","#archive"],["Timeline","#timeline"],["Contact","#contact"],["CV (PDF)","assets/cv.pdf"],["LinkedIn","https://www.linkedin.com/"]],
   stats:[["name","Anna"],["does","design research"],["based in","Toronto"],["looking for","research roles"],["likes","sticky notes, transit, tea"]],
-  badges:[["research nerd","#E0A3BB"],["ask me why","#e3ece0"],["sticky note club","#f7e4ec"],["made w/ html","#8B9D83"],["open to work","#E0A3BB"],["tea powered","#e3ece0"],["human first","#CCB3C9"]],
-  updates:[["12.17.26","Site launched! Featured project and archive are up."],["12.10.26","Started building this site from a pile of sketches."],["11.28.26","Finished writing up the transit diary study."]],
-  reading:"Just Enough Research by Erika Hall",
+  // Design timeline, newest first: date, milestone, what changed, skill
+  timeline:[["Dec 2026","Led a diary study from start to finish","Planned, recruited, synthesized and presented a 12-week study on my own.","Research leadership"],
+            ["Oct 2026","Ran my first co-design workshop","Learned to facilitate and keep a room of participants sketching.","Facilitation"],
+            ["Aug 2026","Built my first clickable prototype","Turned research findings into a Figma prototype to test with users.","Prototyping"],
+            ["Jun 2026","Started tagging research in a repository","Moved from scattered notes to a searchable set of insights.","Synthesis"],
+            ["Apr 2026","Moderated my first usability test","Five sessions. I talked too much in the first one and much less by the fifth.","Usability testing"],
+            ["Feb 2026","Wrote my first interview guide","Learned to ask open, non-leading questions.","Interviewing"],
+            ["Jan 2026","Started learning design research","Read the basics and practised on small projects.","Foundations"]],
+  curious:"how people decide whether to trust AI suggestions in everyday apps",   // a UX topic you're interested in
   learning:"survey design and a little bit of SQL",
   steps:[["listen.txt","Listen","Get close to people's real routines before forming opinions.",["Interviews","Diary studies","Field visits"]],
          ["sort.txt","Make sense","Cluster what I heard until the patterns are hard to argue with.",["Affinity mapping","Journey maps","Coding"]],
@@ -454,9 +457,8 @@ const SITE={
   // Render content from SITE
   $('nav').innerHTML=SITE.nav.map(([t,h])=>`<a href="${esc(h)}">${esc(t)}</a>`).join('');
   $('stats').innerHTML=SITE.stats.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
-  $('badges').innerHTML=SITE.badges.map(([t,c])=>`<span class="b88" style="background:${esc(c)}">${esc(t)}</span>`).join('');
-  $('log').innerHTML=SITE.updates.map(([d,t])=>`<dt>${esc(d)}</dt><dd>${esc(t)}</dd>`).join('');
-  $('reading').textContent=SITE.reading;$('learning').textContent=SITE.learning;
+  $('log').innerHTML=SITE.timeline.map(([d,t,x,k])=>`<li><time>${esc(d)}</time><h3>${esc(t)}</h3><p>${esc(x)}</p><div class="chips"><span>${esc(k)}</span></div></li>`).join('');
+  $('curious').textContent=SITE.curious;$('learning').textContent=SITE.learning;
   $('steps').innerHTML=SITE.steps.map(([f,h,p,c])=>`<li class="win"><div class="bar"><span>${esc(f)}</span><i><b></b></i></div><div class="in"><h3>${esc(h)}</h3><p>${esc(p)}</p><div class="chips">${c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></li>`).join('');
   $('journey').innerHTML=SITE.journey.map(([s,v,n])=>`<div class="stage${v<40?' low':''}"><em>${esc(n)}</em><b style="height:${+v}%;--p:${(+v)/100}"></b><small>${esc(s)}</small></div>`).join('');
   const rail=$('rail');
