@@ -163,38 +163,9 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
           <table id="stats"></table>
         </aside>
       </div>
-      <div class="badges" id="badges" aria-label="Badges"></div>
     </div>
   </section>
 
-<style>
-.duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px}
-.duo .panel{margin-top:18px}
-.updates{max-height:250px;overflow-y:auto;padding-right:8px;scrollbar-color:var(--teal) var(--blush)}
-.updates dt{font:700 16px var(--display);color:var(--head);margin-top:12px}
-.updates dt:first-child{margin-top:0}
-.updates dd{margin:2px 0 0}
-.status{display:grid;gap:12px}
-.status div{border:2px dotted var(--teal);padding:10px 12px}
-.status b{display:block;font:700 16px var(--display);color:var(--head)}
-.cotd{display:flex;align-items:center;gap:12px}
-.swatch{width:54px;height:54px;border:2px solid var(--line);flex:none;cursor:pointer;padding:0}
-@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.duo .panel+.panel{margin-top:0}}
-</style>
-  <div class="duo">
-    <section class="panel" id="updates" data-say="check the updates box to see what's new. you can scroll inside it!">
-      <div class="ptitle"><h2>Updates</h2></div>
-      <div class="pbody"><dl class="updates" id="log"></dl></div>
-    </section>
-    <section class="panel" aria-label="Status">
-      <div class="ptitle"><h2>Right now</h2></div>
-      <div class="pbody status">
-        <div><b>currently reading</b><span id="reading"></span></div>
-        <div><b>currently learning</b><span id="learning"></span></div>
-        <div class="cotd"><button class="swatch" id="swatch" type="button" aria-label="Copy colour of the day"></button><span><b>colour of the day</b><span id="cname"></span> <code id="chex"></code><br><small id="copied" aria-live="polite">click the swatch to copy</small></span></div>
-      </div>
-    </section>
-  </div>
 
 <style>
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -349,6 +320,35 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
   </section>
 
 <style>
+.duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px}
+.duo .panel{margin-top:18px}
+.updates{max-height:250px;overflow-y:auto;padding-right:8px;scrollbar-color:var(--teal) var(--blush)}
+.updates dt{font:700 16px var(--display);color:var(--head);margin-top:12px}
+.updates dt:first-child{margin-top:0}
+.updates dd{margin:2px 0 0}
+.status{display:grid;gap:12px}
+.status div{border:2px dotted var(--teal);padding:10px 12px}
+.status b{display:block;font:700 16px var(--display);color:var(--head)}
+.cotd{display:flex;align-items:center;gap:12px}
+.swatch{width:54px;height:54px;border:2px solid var(--line);flex:none;cursor:pointer;padding:0}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.duo .panel+.panel{margin-top:0}}
+</style>
+  <div class="duo">
+    <section class="panel" id="updates" data-say="almost done! check the updates box to see what's new. you can scroll inside it.">
+      <div class="ptitle"><h2>Updates</h2></div>
+      <div class="pbody"><dl class="updates" id="log"></dl></div>
+    </section>
+    <section class="panel" aria-label="Status">
+      <div class="ptitle"><h2>Right now</h2></div>
+      <div class="pbody status">
+        <div><b>currently reading</b><span id="reading"></span></div>
+        <div><b>currently learning</b><span id="learning"></span></div>
+        <div class="cotd"><button class="swatch" id="swatch" type="button" aria-label="Copy colour of the day"></button><span><b>colour of the day</b><span id="cname"></span> <code id="chex"></code><br><small id="copied" aria-live="polite">click the swatch to copy</small></span></div>
+      </div>
+    </section>
+  </div>
+
+<style>
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
 .contact p{margin:0 0 10px}
 .links{display:grid;gap:8px}
@@ -363,7 +363,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 footer{margin-top:18px;font-size:15px;line-height:1.6;color:var(--ink);background:var(--paper);border:3px solid var(--line);padding:12px}
 @media(max-width:700px){.contact{grid-template-columns:minmax(0,1fr)}}
 </style>
-  <section class="panel" id="contact" data-say="that's the tour! click email to say hi, or grab my CV. you can also change the background below.">
+  <section class="panel" id="contact" data-say="click email to say hi, or grab my CV. thanks for visiting!">
     <div class="ptitle"><h2>Say hi</h2></div>
     <div class="pbody contact">
       <div>
@@ -381,6 +381,14 @@ footer{margin-top:18px;font-size:15px;line-height:1.6;color:var(--ink);backgroun
             <label><input type="checkbox" id="sparkle" checked> Sparkle cursor</label>
       <label><input type="checkbox" id="guideon" checked> Show my guide</label>
     </div>
+  </section>
+
+<style>
+.banners{margin-top:18px;background:var(--paper);border:3px solid var(--line);padding:16px}
+.banners .badges{margin:0;padding:0;border:0}
+</style>
+  <section class="banners" aria-label="Badges">
+    <div class="badges" id="badges"></div>
   </section>
   </main>
 
