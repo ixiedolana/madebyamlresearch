@@ -44,4 +44,6 @@ The page has two case studies: **UW CUBE: charity donation app** (search `index.
 
 They share `assets/` (the hackathon page uses `../assets/`). They are separate files, so a change to shared content (a case study, the timeline, contact details) needs to be made in both. The hackathon version differs in its status bar, About text, the Hackathon projects list (moved near the top), the menu order and the contact text.
 
-The CV buttons link to `assets/cv.pdf`. Upload your résumé there (without your phone number) for them to work.
+Résumés (web copies without the phone number):
+- `assets/cv-jobs.pdf`: work résumé, linked from the jobs version
+- `assets/cv-hackathons.pdf`: hackathon résumé, linked from the hackathon version
