@@ -381,21 +381,22 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .railbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .railbar p{margin:0;font-size:16px;color:var(--mute)}
 .arrows{display:flex;gap:8px}
+.arrows[hidden]{display:none}
 .arrows button{width:46px;height:44px;font:700 20px var(--display);background:var(--pink);color:var(--amethyst);border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);cursor:pointer}
 .arrows button:active{transform:translate(3px,3px);box-shadow:none}
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-color:var(--teal) var(--blush)}
-.proj{flex:0 0 min(260px,78vw);scroll-snap-align:start;border-width:2px!important;display:flex;flex-direction:column}
+.proj{flex:0 0 min(420px,82vw);scroll-snap-align:start;border-width:2px!important;display:flex;flex-direction:column}
 .proj .bar{font-size:15px}
-.thumb{aspect-ratio:4/3;display:grid;place-items:center;padding:18px;text-align:center;font:700 21px/1.3 var(--display);color:var(--amethyst);border-bottom:2px solid var(--line)}
+.thumb{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top;border-bottom:2px solid var(--line);background:var(--mint)}
 .proj .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .proj h3{font-size:22px}
 .proj p{margin:0;font-size:16px}
 .proj .meta{font-size:15px;color:var(--mute);margin-top:auto;padding-top:8px}
 </style>
-  <section class="panel" id="archive" data-say="Use the arrows or swipe sideways to see more of my projects.">
+  <section class="panel" id="archive" data-say="A few more projects: a hackathon design sprint and an infographic series. On a phone, swipe sideways to see them all.">
     <div class="ptitle"><h2>More projects</h2></div>
     <div class="pbody">
-      <div class="railbar"><p>Smaller studies, side projects and things I learned a lot from. Sample projects, replace with yours.</p>
+      <div class="railbar"><p>Other design work, from a hackathon design sprint to a visual explainer series.</p>
         <div class="arrows"><button type="button" id="prev" aria-label="Previous project">&lt;</button><button type="button" id="next" aria-label="Next project">&gt;</button></div></div>
       <div class="rail" id="rail" tabindex="0" aria-label="Other projects"></div>
     </div>
@@ -516,13 +517,9 @@ const SITE={
          ["Step 2","Make sense","Cluster what I heard until the patterns are hard to argue with.",["Affinity mapping","Journey maps","Coding"]],
          ["Step 3","Make things","Turn insights into something a team can react to quickly.",["Co-design","Paper prototypes","Concepts"]],
          ["Step 4","Check","Put it back in front of people and see what changed.",["Usability tests","Surveys","Metrics"]]],
-  // title, description, methods, year, thumbnail colour, handwritten quote
-  projects:[["Library of things","Service design study for a neighbourhood tool library.","Interviews, service blueprint","2025","#e3ece0","borrow a drill, meet a neighbour"],
-            ["Checkout in 3 taps","Usability testing that cut a grocery app's checkout steps.","Usability testing, A/B test","2025","#E0A3BB","where did my cart go?"],
-            ["Plant parents","Diary study on how people care for houseplants.","Diary study, journey map","2024","#8B9D83","i water it on sundays"],
-            ["Signs for everyone","Wayfinding research in a busy university building.","Field observation, card sort","2024","#f7e4ec","which way to room 204?"],
-            ["Budget, honestly","Concept testing for a student money tool.","Concept testing, survey","2023","#E0A3BB","rent first, then snacks"],
-            ["Kitchen table co-design","Workshops with families designing a shared calendar.","Co-design, workshops","2023","#8B9D83","who's picking up the kids?"]],
+  // More projects: title, description, tools/methods, label on the window bar, image in assets/, image description
+  projects:[["Hack the 6ix Scrapbook","Design sprint concept for a Hack the 6ix scrapbook app: browse event photos by day, make photo strips in a photo booth, and grow a garden of memories. Low-fis were sketched by hand from photo inspiration; hi-fis were made with AI assistance.","Design sprint, hand-drawn low-fis, Figma","Design sprint","ht6-scrapbook.jpg","Three app screens with a CN Tower illustration: a scrapbook home screen, a photo upload screen and a browse-by-day schedule"],
+            ["Cybersigilism and its mathematical roots","A nine-slide Instagram infographic exploring the cybersigilism visual style and the math behind it, from the golden ratio and Fibonacci sequence to networks and nodes.","Visual explainer, IBIS Paint X","Infographic","cybersigilism.jpg","Lavender infographic slide titled Related Math, explaining the golden ratio, framed by chain illustrations"]],
   links:[["Email Anna","hello@madebyaml.com","mailto:hello@madebyaml.com"],["LinkedIn profile","/in/yourname","https://www.linkedin.com/"],["Download CV","PDF","assets/cv.pdf"]]
 };
 </script>
@@ -540,11 +537,14 @@ const SITE={
   $('curious').textContent=SITE.curious;$('learning').innerHTML=SITE.learning.map(([t,d,c])=>`<li><strong>${esc(t)}</strong>${d?`<span class="sub">${esc(d)}</span>`:''}${c?`<span class="cert"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 1.5A5.5 5.5 0 0 1 7 12.5Z" fill="currentColor"/></svg><span>Certificate in progress: ${esc(c)}</span></span>`:''}</li>`).join('');
   $('steps').innerHTML=SITE.steps.map(([f,h,p,c])=>`<li class="win"><div class="bar"><span>${esc(f)}</span><i><b></b></i></div><div class="in"><h3>${esc(h)}</h3><p>${esc(p)}</p><div class="chips">${c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></li>`).join('');
   const rail=$('rail');
-  rail.innerHTML=SITE.projects.map(([t,d,m,y,c,q])=>`<article class="proj win"><div class="bar"><span>${esc(y)}</span><i><b></b></i></div><div class="thumb" style="background:${esc(c)}">"${esc(q)}"</div><div class="in"><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="meta">${esc(m)}</div></div></article>`).join('');
+  rail.innerHTML=SITE.projects.map(([t,d,m,y,img,alt])=>`<article class="proj win"><div class="bar"><span>${esc(y)}</span><i><b></b></i></div><img class="thumb" src="assets/${esc(img)}" alt="${esc(alt)}" loading="lazy"><div class="in"><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="meta">${esc(m)}</div></div></article>`).join('');
   $('links').innerHTML=SITE.links.map(([t,s,h])=>`<a href="${esc(h)}">${esc(t)} <span>${esc(s)}</span></a>`).join('');
 
   // Archive arrows
   const step=()=>(rail.querySelector('.proj')?.offsetWidth||260)+16;
+  const arrows=document.querySelector('.arrows');
+  const fitCheck=()=>{arrows.hidden=rail.scrollWidth<=rail.clientWidth+2};
+  fitCheck();addEventListener('resize',fitCheck);addEventListener('load',fitCheck);
   $('prev').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
   $('next').addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
   rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:e.key==='ArrowRight'?step():-step(),behavior:'smooth'})}});
