@@ -36,3 +36,12 @@ The page has two case studies: **UW CUBE: charity donation app** (search `index.
 - Useful chapters to add: research and users, process at a glance, findings with evidence, iteration based on feedback, and outcome.
 - Images: `<figure class="slot"><img src="assets/file.jpg" alt="What it shows"><figcaption>Caption</figcaption></figure>`. Use `<div class="compare">` around two figures to show rough and final side by side.
 - Update the summary cards at the top of the Case studies section if you change a project's title or summary.
+
+## Two versions
+
+- **Jobs version** (main link): `index.html`, served at `https://ixiedolana.github.io/madebyamlresearch/`
+- **Hackathon version:** `hackathons/index.html`, served at `https://ixiedolana.github.io/madebyamlresearch/hackathons/`
+
+They share `assets/` (the hackathon page uses `../assets/`). They are separate files, so a change to shared content (a case study, the timeline, contact details) needs to be made in both. The hackathon version differs in its status bar, About text, the Hackathon projects list (moved near the top), the menu order and the contact text.
+
+The CV buttons link to `assets/cv.pdf`. Upload your résumé there (without your phone number) for them to work.
