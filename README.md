@@ -6,7 +6,7 @@ Portfolio site for Anna, design researcher (madebyaml). It's one static page (`i
 
 1. Create a repo (for example `madebyaml`) and push these files to the `main` branch.
 2. In the repo, go to **Settings → Pages**, set **Source** to "Deploy from a branch", then pick `main` and `/ (root)`.
-3. Custom domain: `CNAME` holds `madebyaml.com`. Change it if your domain has a different ending, then add the DNS records GitHub lists (A records for the apex domain, or a CNAME record pointing to `<username>.github.io`).
+3. Custom domain (optional, later): once you own a domain, add a file named `CNAME` containing it (e.g. `madebyaml.com`) and add the DNS records GitHub lists under Settings → Pages.
 
 ## Make it yours
 
