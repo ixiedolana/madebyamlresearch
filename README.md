@@ -28,12 +28,11 @@ Keep these in mind when you edit, so the site stays readable (based on WCAG AA):
 - **Spacing:** line height 1.6, lines capped at about 66 characters, everything left-aligned, no italics.
 - **Links:** say where they go ("Download CV", not "click here").
 
-## Filling in the case studies
+## Case studies
 
-The page has two case studies: **Case study 1 (my first project)** and **Case study 2 (my biggest project)**. Search `index.html` for `CASE STUDY 1` or `CASE STUDY 2`.
+The page has two case studies: **UW CUBE: charity donation app** (search `index.html` for `CASE STUDY 1`) and **CxC hacker dashboard** (`CASE STUDY 2`). Their screens are in `assets/` (`cube-hifi.jpg`, `hacker-*.jpg`).
 
-- Every dashed box that starts with **"To add:"** is a placeholder. Replace the whole `<p class="todo">…</p>` with your own `<p>…</p>`.
-- Fact table values marked `class="todo-i"`: replace the text and remove the `class`.
-- **Images:** save files in `assets/` (the suggested names are shown in each box, like `assets/case1-cover.jpg`). Then replace `<div class="ph">…</div>` with `<img src="assets/case1-cover.jpg" alt="What the image shows">` and write a real caption in the `<figcaption>`.
-- **Process at a glance:** each `<li>` is one phase. Rename, add or remove phases to match what you did.
-- Update the two summary cards at the top of the Case studies section too.
+- They are short on purpose for now. To go deeper later, add chapters inside each case study's `<section>` using the same pattern: `<div class="chapter"><h4>Heading</h4><div>...</div></div>`.
+- Useful chapters to add: research and users, process at a glance, findings with evidence, iteration based on feedback, and outcome.
+- Images: `<figure class="slot"><img src="assets/file.jpg" alt="What it shows"><figcaption>Caption</figcaption></figure>`. Use `<div class="compare">` around two figures to show rough and final side by side.
+- Update the summary cards at the top of the Case studies section if you change a project's title or summary.

@@ -175,6 +175,11 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .ccard h3{font-size:24px;margin-top:6px}
 .ccard .btn{align-self:flex-start;margin-top:auto}
 .ccard .todo{margin-bottom:6px}
+.cthumb{display:block;width:calc(100% - 36px);aspect-ratio:16/9;object-fit:cover;object-position:top;border:2px solid var(--line);margin-top:14px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.compare .slot{margin-top:0}
+.lede{font-size:19px;margin:0}
+@media(max-width:600px){.compare{grid-template-columns:minmax(0,1fr)}}
 /* Placeholders: dashed boxes that say what to add */
 .todo{border:2px dashed var(--line);background:light-dark(#fff7fa,#2f3d37);color:var(--mute);padding:10px 14px;margin:0 0 12px;font-size:16px}
 .todo b{color:var(--ink)}
@@ -220,216 +225,153 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 @media(max-width:760px){.cases,.casehead,.chapter{grid-template-columns:minmax(0,1fr)}.chapter{gap:8px}.insights{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.phases{grid-template-columns:minmax(0,1fr)}}
 </style>
-  <section class="panel" id="featured" data-say="Here are my two main case studies: my very first project and my biggest one. Pick one to read the full process.">
+  <section class="panel" id="featured" data-say="Here are my two main projects. Pick one to see the screens and the thinking behind them.">
     <div class="ptitle"><h2>Case studies</h2></div>
     <div class="pbody">
-      <p>Two projects that show how I work, from my very first research project to my biggest one so far.</p>
+      <p>Two recent product design projects: a mobile donation app for UW CUBE and a hackathon dashboard for UW Data Science Club.</p>
       <div class="cases">
-        <article class="ccard win"><div class="bar"><span>Case study 1 · My first project</span><i><b></b></i></div>
-          <h3>Project title</h3>
-          <p class="todo"><b>To add:</b> a two-sentence summary: the problem, and what you found or changed.</p>
+        <article class="ccard win"><div class="bar"><span>Case study 1 · Mobile app</span><i><b></b></i></div>
+          <img class="cthumb" src="assets/cube-hifi.jpg" alt="Four screens of a purple charity donation app" loading="lazy">
+          <h3>UW CUBE: charity donation app</h3>
+          <p>High-fidelity screens for an app that helps donors track their giving, see their impact and discover charities that share their values.</p>
           <a class="btn" href="#case-1">Read case study 1</a></article>
-        <article class="ccard win"><div class="bar"><span>Case study 2 · My biggest project</span><i><b></b></i></div>
-          <h3>Project title</h3>
-          <p class="todo"><b>To add:</b> a two-sentence summary: the problem, and what you found or changed.</p>
+        <article class="ccard win"><div class="bar"><span>Case study 2 · Web dashboard</span><i><b></b></i></div>
+          <img class="cthumb" src="assets/hacker-profile-final.jpg" alt="Blue and black hacker profile page of the CxC hackathon dashboard" loading="lazy">
+          <h3>CxC hacker dashboard</h3>
+          <p>A dashboard for UW Data Science Club's CxC hackathon, taken from rough layouts to final designs for hacker profiles and mentorship.</p>
           <a class="btn" href="#case-2">Read case study 2</a></article>
       </div>
     </div>
   </section>
 
-  <!-- ================= CASE STUDY 1: MY FIRST PROJECT =================
-       Replace every "To add" block with your own writing.
-       Images: put files in assets/ and swap each <div class="ph">...</div> for
-       <img src="assets/your-file.jpg" alt="Describe what the image shows">. -->
-  <section class="panel case" id="case-1" data-say="This was my very first research project. Look for how I approached it, and what I learned along the way.">
+  <!-- ================= CASE STUDY 1: UW CUBE CHARITY DONATION APP ================= -->
+  <section class="panel case" id="case-1" data-say="Each tab in this app answers one question for donors. Look for how the screens split up giving, impact and what's next.">
     <div class="ptitle"><h2>Case study 1</h2></div>
     <div class="pbody">
-      <p class="tagline-case">My first project</p>
+      <p class="tagline-case">Mobile app · High-fidelity UI</p>
       <div class="casehead">
         <div>
-          <h3>Project title</h3>
-          <p class="todo"><b>To add:</b> one or two sentences on what this project was and why it was your starting point.</p>
+          <h3>UW CUBE: Charity donation app</h3>
+          <p class="lede">A donation app that brings everything a regular donor needs into one place: what they've given, the difference it made, and causes they might care about next.</p>
         </div>
         <dl class="facts">
-          <div><dt>Role</dt><dd class="todo-i">To add: e.g. Solo researcher</dd></div>
-          <div><dt>Timeline</dt><dd class="todo-i">To add: e.g. 8 weeks, Fall 2026</dd></div>
-          <div><dt>Team</dt><dd class="todo-i">To add: who you worked with</dd></div>
-          <div><dt>Methods</dt><dd class="todo-i">To add: e.g. Interviews, survey</dd></div>
-          <div><dt>Tools</dt><dd class="todo-i">To add: e.g. Figma, Miro</dd></div>
-          <div><dt>Outcome</dt><dd class="todo-i">To add: the headline result</dd></div>
+          <div><dt>Project</dt><dd>UW CUBE</dd></div>
+          <div><dt>Platform</dt><dd>Mobile app</dd></div>
+          <div><dt>Focus</dt><dd>High-fidelity UI design</dd></div>
+          <div><dt>Tool</dt><dd>Figma</dd></div>
+          <div><dt>Deliverable</dt><dd>4 hi-fi screens</dd></div>
         </dl>
       </div>
-      <figure class="slot"><div class="ph"><b>Image:</b> a cover image that sums up the project, like the final design or your research wall<br><code>assets/case1-cover.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
+      <figure class="slot"><img src="assets/cube-hifi.jpg" alt="Four app screens: Giving history with recent and recurring donations, Impact with donation totals and cause preferences, a Message Centre with charity updates and recommendations, and Account Settings" loading="lazy"><figcaption>The four main screens: Giving, Impact, For You and Account settings.</figcaption></figure>
 
       <div class="chapter">
-        <h4>The problem</h4>
+        <h4>The goal</h4>
         <div>
-          <p class="todo"><b>To add:</b> the context. Who was this for, what was going wrong, and why did it matter?</p>
-          <p class="todo"><b>To add:</b> your research question, written as one clear sentence.</p>
+          <p>People who donate often give to several charities, some once and some every month, but rarely see it all in one place. The goal was a simple home for their giving that is easy to scan, encouraging, and focused on the difference their donations make.</p>
         </div>
       </div>
 
       <div class="chapter">
-        <h4>Process at a glance</h4>
+        <h4>One question per tab</h4>
         <div>
-          <ol class="phases"><li><span class="pn">Phase 1</span><b>Listen</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Interviews, diary studies, field visits</span></li><li><span class="pn">Phase 2</span><b>Make sense</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Affinity mapping, journey maps</span></li><li><span class="pn">Phase 3</span><b>Make things</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Sketches, prototypes, co-design</span></li><li><span class="pn">Phase 4</span><b>Check</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Usability tests, surveys</span></li></ol>
-          <p class="hint">Rename, add or remove phases to match what you actually did.</p>
-        </div>
-      </div>
-
-      <div class="chapter">
-        <h4>What I did</h4>
-        <div class="did">
-          <h5>1. Listen</h5>
-          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
-          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the listen phase<br><code>assets/case1-listen.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
-          <h5>2. Make sense</h5>
-          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
-          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the make sense phase<br><code>assets/case1-make-sense.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
-          <h5>3. Make things</h5>
-          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
-          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the make things phase<br><code>assets/case1-make-things.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
-          <h5>4. Check</h5>
-          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
-          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the check phase<br><code>assets/case1-check.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
-        </div>
-      </div>
-
-      <div class="chapter">
-        <h4>What I found</h4>
-        <div>
-          <p class="todo"><b>To add:</b> one sentence that sums up the most important insight.</p>
+          <p>I organized the app around three tabs, each answering a question a donor actually has.</p>
           <div class="insights">
-            <div class="insight"><h5>Finding 1</h5><p class="todo-i">To add: the insight, plus the evidence (e.g. "9 of 12 participants...")</p></div>
-            <div class="insight"><h5>Finding 2</h5><p class="todo-i">To add: the insight and its evidence</p></div>
-            <div class="insight"><h5>Finding 3</h5><p class="todo-i">To add: the insight and its evidence</p></div>
+            <div class="insight"><h5>Giving: "What have I given?"</h5><p>Recent donations with date, charity and amount, plus recurring plans with a clear Manage action.</p></div>
+            <div class="insight"><h5>Impact: "What did it change?"</h5><p>Big, scannable totals for money donated, charities and campaigns supported, and people impacted, plus the causes you care about.</p></div>
+            <div class="insight"><h5>For You: "What's next?"</h5><p>A message centre with updates from your charities, and recommendations that share your values.</p></div>
           </div>
         </div>
       </div>
 
       <div class="chapter">
-        <h4>In their words</h4>
-        <div><blockquote class="quote quote-todo">To add: a short participant quote that captures the problem.<cite>Participant number and a short description, e.g. Participant 4, first-year student</cite></blockquote></div>
-      </div>
-
-      <div class="chapter">
-        <h4>What changed</h4>
+        <h4>Design decisions</h4>
         <div>
-          <p class="todo"><b>To add:</b> what the team did because of your research.</p>
           <ul class="outcome">
-            <li class="todo-i">To add: change or result 1</li>
-            <li class="todo-i">To add: change or result 2</li>
-            <li class="todo-i">To add: change or result 3 (numbers help, e.g. task time down 30%)</li>
+            <li><b>Navigation stays put.</b> The greeting header and tab switcher sit at the top of every screen, with the current tab shown as a white pill.</li>
+            <li><b>Recurring giving is never hidden.</b> Monthly plans get their own section, so ongoing commitments are easy to find and change.</li>
+            <li><b>Honest numbers.</b> "People impacted" is labelled as an approximation, so the impact screen encourages without overclaiming.</li>
+            <li><b>Preferences drive discovery.</b> Cause tags like Environmental, Global Aid and Education connect what you care about to the charities recommended to you.</li>
           </ul>
         </div>
       </div>
 
       <div class="chapter">
-        <h4>What I learned</h4>
-        <div><p class="todo"><b>To add:</b> what this project taught you about research, and the skills you built that you still use.</p></div>
-      </div>
-      <div class="chapter">
-        <h4>What I'd do now</h4>
-        <div><p class="todo"><b>To add:</b> what you would do differently now, with the experience you have today.</p></div>
+        <h4>What I'd explore next</h4>
+        <div><p>Testing the screens with regular donors, designing the donation flow itself, and checking the purple palette's colour contrast for accessibility.</p></div>
       </div>
       <p class="backlink"><a href="#featured">Back to case studies</a></p>
     </div>
   </section>
 
-  <!-- ================= CASE STUDY 2: MY BIGGEST PROJECT =================
-       Replace every "To add" block with your own writing.
-       Images: put files in assets/ and swap each <div class="ph">...</div> for
-       <img src="assets/your-file.jpg" alt="Describe what the image shows">. -->
-  <section class="panel case" id="case-2" data-say="This is my biggest project so far. The process strip shows how the work was paced from start to finish.">
+  <!-- ================= CASE STUDY 2: CXC HACKER DASHBOARD ================= -->
+  <section class="panel case" id="case-2" data-say="This one shows my process: compare each rough layout with its final version to see what I changed.">
     <div class="ptitle"><h2>Case study 2</h2></div>
     <div class="pbody">
-      <p class="tagline-case">My biggest project</p>
+      <p class="tagline-case">Web dashboard · UW Data Science Club</p>
       <div class="casehead">
         <div>
-          <h3>Project title</h3>
-          <p class="todo"><b>To add:</b> one or two sentences on the project, its scale and why it mattered.</p>
+          <h3>CxC hacker dashboard</h3>
+          <p class="lede">A dashboard that gives hackers at CxC, UW Data Science Club's hackathon in Waterloo, the essentials in one place: their profile, schedule, team, mentors and judging.</p>
         </div>
         <dl class="facts">
-          <div><dt>Role</dt><dd class="todo-i">To add: e.g. Solo researcher</dd></div>
-          <div><dt>Timeline</dt><dd class="todo-i">To add: e.g. 8 weeks, Fall 2026</dd></div>
-          <div><dt>Team</dt><dd class="todo-i">To add: who you worked with</dd></div>
-          <div><dt>Methods</dt><dd class="todo-i">To add: e.g. Interviews, survey</dd></div>
-          <div><dt>Tools</dt><dd class="todo-i">To add: e.g. Figma, Miro</dd></div>
-          <div><dt>Outcome</dt><dd class="todo-i">To add: the headline result</dd></div>
+          <div><dt>Club</dt><dd>UW Data Science Club</dd></div>
+          <div><dt>Event</dt><dd>CxC hackathon</dd></div>
+          <div><dt>Platform</dt><dd>Desktop web</dd></div>
+          <div><dt>Focus</dt><dd>Hacker profile and mentorship pages</dd></div>
+          <div><dt>Tool</dt><dd>Figma</dd></div>
         </dl>
       </div>
-      <figure class="slot"><div class="ph"><b>Image:</b> a cover image that sums up the project, like the final design or your research wall<br><code>assets/case2-cover.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
+      <figure class="slot"><img src="assets/hacker-profile-final.jpg" alt="Final hacker profile page with a numbered sidebar menu, a Devpost countdown, identity and school cards, a hacker badge with QR code, skills and stats" loading="lazy"><figcaption>The final hacker profile, in two layout versions.</figcaption></figure>
 
       <div class="chapter">
-        <h4>The problem</h4>
+        <h4>The goal</h4>
         <div>
-          <p class="todo"><b>To add:</b> the context. Who was this for, what was going wrong, and why did it matter?</p>
-          <p class="todo"><b>To add:</b> your research question, written as one clear sentence.</p>
+          <p>During a hackathon, hackers jump between Devpost, Discord, schedules and venue maps. The dashboard brings the essentials into one place, with the Devpost deadline countdown always visible in the sidebar.</p>
         </div>
       </div>
 
       <div class="chapter">
-        <h4>Process at a glance</h4>
+        <h4>Profile: rough to final</h4>
         <div>
-          <ol class="phases"><li><span class="pn">Phase 1</span><b>Listen</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Interviews, diary studies, field visits</span></li><li><span class="pn">Phase 2</span><b>Make sense</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Affinity mapping, journey maps</span></li><li><span class="pn">Phase 3</span><b>Make things</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Sketches, prototypes, co-design</span></li><li><span class="pn">Phase 4</span><b>Check</b><span class="todo-i">To add: how long (e.g. 2 weeks)</span><span class="pm">e.g. Usability tests, surveys</span></li></ol>
-          <p class="hint">Rename, add or remove phases to match what you actually did.</p>
-        </div>
-      </div>
-
-      <div class="chapter">
-        <h4>What I did</h4>
-        <div class="did">
-          <h5>1. Listen</h5>
-          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
-          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the listen phase<br><code>assets/case2-listen.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
-          <h5>2. Make sense</h5>
-          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
-          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the make sense phase<br><code>assets/case2-make-sense.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
-          <h5>3. Make things</h5>
-          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
-          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the make things phase<br><code>assets/case2-make-things.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
-          <h5>4. Check</h5>
-          <p class="todo"><b>To add:</b> what you did in this phase, who you worked with and why you chose these methods.</p>
-          <figure class="slot"><div class="ph"><b>Image:</b> a photo or screenshot from the check phase<br><code>assets/case2-check.jpg</code></div><figcaption class="todo-cap">To add: a one-line caption explaining what this shows.</figcaption></figure>
-        </div>
-      </div>
-
-      <div class="chapter">
-        <h4>What I found</h4>
-        <div>
-          <p class="todo"><b>To add:</b> one sentence that sums up the most important insight.</p>
-          <div class="insights">
-            <div class="insight"><h5>Finding 1</h5><p class="todo-i">To add: the insight, plus the evidence (e.g. "9 of 12 participants...")</p></div>
-            <div class="insight"><h5>Finding 2</h5><p class="todo-i">To add: the insight and its evidence</p></div>
-            <div class="insight"><h5>Finding 3</h5><p class="todo-i">To add: the insight and its evidence</p></div>
+          <div class="compare">
+            <figure class="slot"><img src="assets/hacker-profile-rough.jpg" alt="Rough profile layout with filter tabs, bracketed labels and outlined skill tags" loading="lazy"><figcaption>Rough</figcaption></figure>
+            <figure class="slot"><img src="assets/hacker-profile-final-v2.jpg" alt="Final profile layout with clearly grouped cards" loading="lazy"><figcaption>Final</figcaption></figure>
           </div>
-        </div>
-      </div>
-
-      <div class="chapter">
-        <h4>In their words</h4>
-        <div><blockquote class="quote quote-todo">To add: a short participant quote that captures the problem.<cite>Participant number and a short description, e.g. Participant 4, first-year student</cite></blockquote></div>
-      </div>
-
-      <div class="chapter">
-        <h4>What changed</h4>
-        <div>
-          <p class="todo"><b>To add:</b> what the team did because of your research.</p>
           <ul class="outcome">
-            <li class="todo-i">To add: change or result 1</li>
-            <li class="todo-i">To add: change or result 2</li>
-            <li class="todo-i">To add: change or result 3 (numbers help, e.g. task time down 30%)</li>
+            <li><b>Fewer controls.</b> I removed the filter tabs from the rough version, since everything fits on one screen.</li>
+            <li><b>Clearer groups.</b> Information is split into cards for identity, school and program, quick facts, and skills grouped by development, design, hardware and business.</li>
+            <li><b>A real badge.</b> The final adds a hacker badge with a QR code, plus an "Ask me about" icebreaker to help hackers meet teammates.</li>
           </ul>
         </div>
       </div>
 
       <div class="chapter">
-        <h4>Challenges and how I handled them</h4>
-        <div><p class="todo"><b>To add:</b> the hardest parts of the project (scope, recruiting, stakeholders, deadlines) and how you handled them.</p></div>
+        <h4>Mentorship: rough to final</h4>
+        <div>
+          <figure class="slot"><img src="assets/hacker-mentorship-rough.jpg" alt="Rough mentorship page with one large mentor card and a carousel of mentor photos" loading="lazy"><figcaption>Rough: one big mentor card and a carousel.</figcaption></figure>
+          <figure class="slot"><img src="assets/hacker-mentorship-final.jpg" alt="Final mentorship screens: mentor search, a three-step guide to getting help, mentors grouped by category, a mentor detail view and two request forms" loading="lazy"><figcaption>Final: search, mentors grouped by category, mentor details and two ways to request help.</figcaption></figure>
+          <ul class="outcome">
+            <li><b>Find help by problem, not by name.</b> Mentors are grouped into AI/ML, Web &amp; mobile, Hardware, and Data &amp; business, each with where to find them in the venue.</li>
+            <li><b>Three ways to get help, explained up front:</b> find a mentor in person, ask on Discord, or request help.</li>
+            <li><b>Two request paths.</b> "Get a mentor to your table" for hackers who know who they need, and "Not sure what you need?" for those who don't.</li>
+          </ul>
+        </div>
       </div>
+
       <div class="chapter">
-        <h4>What I'd do differently</h4>
-        <div><p class="todo"><b>To add:</b> what you would change next time, and what you'd keep doing.</p></div>
+        <h4>Design decisions</h4>
+        <div>
+          <ul class="outcome">
+            <li><b>The deadline is always visible.</b> A Devpost countdown sits in the sidebar on every page.</li>
+            <li><b>A numbered menu.</b> Nine numbered sections make it easy to say "check section 07" during announcements.</li>
+            <li><b>A techy look for a data science event.</b> Monospace labels, a bold blue and high-contrast cards give it a technical feel while staying easy to scan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <h4>What I'd explore next</h4>
+        <div><p>Testing the mentorship request flow with hackers during the event, and designing the remaining pages: schedule, team, venue map and judging.</p></div>
       </div>
       <p class="backlink"><a href="#featured">Back to case studies</a></p>
     </div>
